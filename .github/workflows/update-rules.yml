@@ -1,0 +1,28 @@
+name: Update rule file backups
+
+# Keeps our copies of the upstream rule files fresh (release build-deps, branch rule-set).
+# Builds nothing. A failed run means upstream looks wrong; the previous copies are kept.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 19 * * 0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rules
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: rule-set
+          path: rule-set
+      - run: .github/scripts/update-rules.sh rule-set
+        env:
+          GH_TOKEN: ${{ github.token }}
