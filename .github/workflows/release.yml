@@ -26,6 +26,8 @@ permissions:
 
 jobs:
   build:
+    # Other releases, such as build-deps, only hold files.
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
     strategy:
       fail-fast: false
       matrix:
