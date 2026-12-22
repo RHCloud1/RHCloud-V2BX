@@ -92,10 +92,10 @@ jobs:
           cp script/*.sh script/*.service build_assets/
           cp -R docs build_assets/docs
           curl -fL --retry 3 \
-            https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geoip.dat \
+            https://github.com/RHCloud1/RHCloud-V2BX/releases/download/build-deps/geoip.dat \
             -o build_assets/geoip.dat
           curl -fL --retry 3 \
-            https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geosite.dat \
+            https://github.com/RHCloud1/RHCloud-V2BX/releases/download/build-deps/geosite.dat \
             -o build_assets/geosite.dat
 
       - name: Create archive
